@@ -96,37 +96,8 @@
             transform: scale(1.2);
         }
 
-        /* Slide 1 - Cover */
-        .slide-1 {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .slide-1 h1 {
-            font-size: 5rem;
-            font-weight: 700;
-            margin-bottom: 40px;
-            letter-spacing: 4px;
-            text-align: center;
-            animation: fadeInUp 1s ease;
-        }
-
-        .slide-1 .subtitle {
-            font-size: 2.5rem;
-            font-weight: 300;
-            opacity: 0;
-            animation: fadeInUp 1s ease 0.3s forwards;
-        }
-
-        .slide-1 .brand {
-            font-size: 1.8rem;
-            font-weight: 400;
-            opacity: 0;
-            margin-top: 20px;
-            animation: fadeInUp 1s ease 0.6s forwards;
-        }
-
-        /* Slide 2, 3, 4 - Content */
-        .slide-2, .slide-3, .slide-4 {
+        /* Slide 1, 2, 3, 4 - Content */
+        .slide-1, .slide-2, .slide-3, .slide-4 {
             background: #000;
         }
 
@@ -248,11 +219,13 @@
 
     <!-- Presentation -->
     <div class="presentation" id="presentation">
-        <!-- Slide 1: Cover -->
+        <!-- Slide 1: 新时代已经到来 -->
         <div class="slide slide-1" data-slide="1">
-            <h1>新时代已经到来</h1>
-            <div class="subtitle">Claude Code</div>
-            <div class="brand">Clawdbot (Moltbot)</div>
+            <h2>新时代已经到来</h2>
+            <div class="content-list">
+                <div class="content-item" data-item="1">Claude Code</div>
+                <div class="content-item" data-item="2">Clawdbot (Moltbot)</div>
+            </div>
         </div>
 
         <!-- Slide 2: 推演 -->
