@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新时代已经到来</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            background: #000;
+            color: #fff;
+        }
+
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 1000;
+            transition: opacity 0.8s ease;
+        }
+
+        .start-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .start-btn {
+            padding: 20px 60px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .start-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .presentation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: none;
+        }
+
+        .presentation.active {
+            display: block;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide.exit {
+            opacity: 0;
+            transform: scale(1.2);
+        }
+
+        /* Slide 1 - Cover */
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide-1 h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        .slide-1 .subtitle {
+            font-size: 2.5rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .slide-1 .brand {
+            font-size: 1.8rem;
+            font-weight: 400;
+            opacity: 0;
+            margin-top: 20px;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        /* Slide 2, 3, 4 - Content */
+        .slide-2, .slide-3, .slide-4 {
+            background: #000;
+        }
+
+        .slide h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .content-list {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .content-item {
+            font-size: 2rem;
+            font-weight: 400;
+            margin: 40px 0;
+            padding: 30px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .content-item.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .content-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(10px);
+        }
+
+        /* Slide 5 - End */
+        .slide-5 {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .slide-5 h1 {
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            animation: scaleIn 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        .hint {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 0.9rem;
+            opacity: 0.5;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .slide h1 {
+                font-size: 3rem;
+            }
+            .slide h2 {
+                font-size: 2rem;
+            }
+            .content-item {
+                font-size: 1.2rem;
+                padding: 20px;
+            }
+            .slide {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div class="start-screen" id="startScreen">
+        <button class="start-btn" id="startBtn">开启新时代</button>
+    </div>
+
+    <!-- Presentation -->
+    <div class="presentation" id="presentation">
+        <!-- Slide 1: Cover -->
+        <div class="slide slide-1" data-slide="1">
+            <h1>新时代已经到来</h1>
+            <div class="subtitle">Claude Code</div>
+            <div class="brand">Clawdbot (Moltbot)</div>
+        </div>
+
+        <!-- Slide 2: 推演 -->
+        <div class="slide slide-2" data-slide="2">
+            <h2>推演26年会发生哪些巨变？</h2>
+            <div class="content-list">
+                <div class="content-item" data-item="1">技术栈融合，研发岗位划分取消</div>
+                <div class="content-item" data-item="2">研发门槛大幅降低，人人可以开发 APP</div>
+                <div class="content-item" data-item="3">人 + AI > AI，不满足这个条件，人就没有价值</div>
+            </div>
+        </div>
+
+        <!-- Slide 3: 如何应对 -->
+        <div class="slide slide-3" data-slide="3">
+            <h2>如何应对？</h2>
+            <div class="content-list">
+                <div class="content-item" data-item="1">高行动力，在用中学，保持两周领先</div>
+                <div class="content-item" data-item="2">管理者思维</div>
+                <div class="content-item" data-item="3">享受 AI 造物的乐趣</div>
+            </div>
+        </div>
+
+        <!-- Slide 4: 建议掌握的技能 -->
+        <div class="slide slide-4" data-slide="4">
+            <h2>建议掌握的技能</h2>
+            <div class="content-list">
+                <div class="content-item" data-item="1">ladder</div>
+                <div class="content-item" data-item="2">国外 app store、google 账户</div>
+                <div class="content-item" data-item="3">国外电话卡、信用卡（可选）</div>
+                <div class="content-item" data-item="4">在 X、YT 上找最前沿的 AI 信息</div>
+                <div class="content-item" data-item="5">始终用最好的模型、最好的产品</div>
+            </div>
+        </div>
+
+        <!-- Slide 5: End -->
+        <div class="slide slide-5" data-slide="5">
+            <h1>谢谢大家！</h1>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar" id="progressBar"></div>
+        
+        <!-- Hint -->
+        <div class="hint">按任意键继续 | ESC 退出</div>
+    </div>
+
+    <script>
+        const startScreen = document.getElementById('startScreen');
+        const startBtn = document.getElementById('startBtn');
+        const presentation = document.getElementById('presentation');
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+
+        let currentSlide = 0;
+        let currentItem = 0;
+        let isPresenting = false;
+
+        // Start presentation
+        startBtn.addEventListener('click', () => {
+            startScreen.classList.add('hidden');
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                presentation.classList.add('active');
+                enterFullscreen();
+                showSlide(0);
+                isPresenting = true;
+            }, 800);
+        });
+
+        // Fullscreen
+        function enterFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        function exitFullscreen() {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+        }
+
+        // Show slide
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'exit');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+
+            currentSlide = index;
+            currentItem = 0;
+            updateProgress();
+
+            // Auto-show first item for content slides
+            if (index > 0 && index < slides.length - 1) {
+                setTimeout(() => showNextItem(), 300);
+            }
+        }
+
+        // Show next item in current slide
+        function showNextItem() {
+            const currentSlideEl = slides[currentSlide];
+            const items = currentSlideEl.querySelectorAll('.content-item');
+            
+            if (currentItem < items.length) {
+                items[currentItem].classList.add('show');
+                currentItem++;
+                return true;
+            }
+            return false;
+        }
+
+        // Next action
+        function next() {
+            if (!isPresenting) return;
+
+            // If current slide has items to show
+            if (currentSlide > 0 && currentSlide < slides.length - 1) {
+                if (showNextItem()) {
+                    return;
+                }
+            }
+
+            // Move to next slide
+            if (currentSlide < slides.length - 1) {
+                slides[currentSlide].classList.add('exit');
+                setTimeout(() => {
+                    showSlide(currentSlide + 1);
+                }, 400);
+            } else {
+                // End presentation
+                setTimeout(() => {
+                    exitFullscreen();
+                    isPresenting = false;
+                }, 2000);
+            }
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        // Keyboard and mouse events
+        document.addEventListener('keydown', (e) => {
+            if (!isPresenting) return;
+            
+            if (e.key === 'Escape') {
+                exitFullscreen();
+                isPresenting = false;
+            } else {
+                next();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (isPresenting && e.target !== startBtn) {
+                next();
+            }
+        });
+
+        // Handle fullscreen change
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && isPresenting) {
+                isPresenting = false;
+                presentation.classList.remove('active');
+                startScreen.style.display = 'flex';
+                startScreen.classList.remove('hidden');
+                showSlide(0);
+            }
+        });
+    </script>
+</body>
+</html>
